@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${pageTitle}, ~{::section})}">
+<body>
+<section>
+    <h1 th:text="${pageTitle}">請求</h1>
+    <form th:object="${invoiceForm}"
+          th:action="${invoiceId != null} ? @{/invoices/{id}(id=${invoiceId})} : @{/invoices}"
+          method="post" class="form">
+        <div class="form-group">
+            <label for="projectId">案件 <span class="required">*</span></label>
+            <select id="projectId" th:field="*{projectId}" required>
+                <option value="">選択してください</option>
+                <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.name}"></option>
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="issueDate">発行日</label>
+                <input type="date" id="issueDate" th:field="*{issueDate}" required>
+            </div>
+            <div class="form-group">
+                <label for="dueDate">支払期限</label>
+                <input type="date" id="dueDate" th:field="*{dueDate}" required>
+            </div>
+            <div class="form-group">
+                <label for="taxRate">税率</label>
+                <input type="number" id="taxRate" th:field="*{taxRate}" step="0.01" min="0" max="1">
+            </div>
+        </div>
+
+        <h2>明細</h2>
+        <table class="table">
+            <thead>
+            <tr><th>品目</th><th>数量</th><th>単価</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="item, stat : *{items}">
+                <td><input type="text" th:field="*{items[__${stat.index}__].description}" placeholder="品目"></td>
+                <td><input type="number" th:field="*{items[__${stat.index}__].quantity}" step="0.01" min="0.01"></td>
+                <td><input type="number" th:field="*{items[__${stat.index}__].unitPrice}" step="1" min="0"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="form-group">
+            <label for="note">備考</label>
+            <textarea id="note" th:field="*{note}" rows="2"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a th:href="${invoiceId != null} ? @{/invoices/{id}(id=${invoiceId})} : @{/invoices}" class="btn btn-secondary">キャンセル</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

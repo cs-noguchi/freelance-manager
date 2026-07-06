@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${pageTitle}, ~{::section})}">
+<body>
+<section>
+    <h1 th:text="${pageTitle}">取引先</h1>
+    <form th:object="${clientForm}"
+          th:action="${clientId != null} ? @{/clients/{id}(id=${clientId})} : @{/clients}"
+          method="post" class="form">
+        <div class="form-group">
+            <label for="name">取引先名 <span class="required">*</span></label>
+            <input type="text" id="name" th:field="*{name}" required>
+            <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+        <div class="form-group">
+            <label for="contactName">担当者名</label>
+            <input type="text" id="contactName" th:field="*{contactName}">
+        </div>
+        <div class="form-group">
+            <label for="email">メール</label>
+            <input type="email" id="email" th:field="*{email}">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+        <div class="form-group">
+            <label for="phone">電話</label>
+            <input type="text" id="phone" th:field="*{phone}">
+        </div>
+        <div class="form-group">
+            <label for="address">住所</label>
+            <textarea id="address" th:field="*{address}" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="note">備考</label>
+            <textarea id="note" th:field="*{note}" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a th:href="${clientId != null} ? @{/clients/{id}(id=${clientId})} : @{/clients}" class="btn btn-secondary">キャンセル</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

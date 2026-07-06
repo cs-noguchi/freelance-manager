@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('エラー', ~{::section})}">
+<body>
+<section class="error-page">
+    <h1>404 Not Found</h1>
+    <p th:text="${message}">リソースが見つかりません。</p>
+    <a th:href="@{/}" class="btn btn-primary">トップへ戻る</a>
+</section>
+</body>
+</html>

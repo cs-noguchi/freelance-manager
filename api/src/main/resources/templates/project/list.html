@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('案件一覧', ~{::section})}">
+<body>
+<section>
+    <div class="page-header">
+        <h1>案件一覧</h1>
+        <a th:href="@{/projects/new}" class="btn btn-primary">新規登録</a>
+    </div>
+
+    <form method="get" th:action="@{/projects}" class="search-form">
+        <select name="status">
+            <option value="">すべてのステータス</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"
+                    th:selected="${s == selectedStatus}"></option>
+        </select>
+        <select name="clientId">
+            <option value="">すべての取引先</option>
+            <option th:each="c : ${clients}" th:value="${c.id}" th:text="${c.name}"
+                    th:selected="${c.id == selectedClientId}"></option>
+        </select>
+        <button type="submit" class="btn btn-secondary">絞り込み</button>
+    </form>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>案件名</th>
+            <th>取引先</th>
+            <th>ステータス</th>
+            <th>契約形態</th>
+            <th>開始日</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="project : ${projects.content}">
+            <td><a th:href="@{/projects/{id}(id=${project.id})}" th:text="${project.name}">name</a></td>
+            <td th:text="${project.client.name}">client</td>
+            <td><span class="badge" th:text="${project.status.label}">status</span></td>
+            <td th:text="${project.contractType.label}">type</td>
+            <td th:text="${project.startDate} ?: '-'">-</td>
+            <td class="actions">
+                <a th:href="@{/projects/{id}/edit(id=${project.id})}" class="btn btn-sm">編集</a>
+            </td>
+        </tr>
+        <tr th:if="${projects.empty}">
+            <td colspan="6" class="empty">案件がありません。</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:replace="~{fragments/pagination :: pagination(${projects})}"></div>
+</section>
+</body>
+</html>

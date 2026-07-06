@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${invoice.invoiceNumber}, ~{::section})}">
+<body>
+<section>
+    <div class="page-header">
+        <h1 th:text="${invoice.invoiceNumber}">請求</h1>
+        <div>
+            <a th:if="${invoice.status.name() == 'DRAFT'}"
+               th:href="@{/invoices/{id}/edit(id=${invoice.id})}" class="btn btn-secondary">編集</a>
+            <form th:if="${invoice.status.name() == 'DRAFT'}"
+                  th:action="@{/invoices/{id}/issue(id=${invoice.id})}" method="post" class="inline-form">
+                <button type="submit" class="btn btn-primary">発行</button>
+            </form>
+            <form th:if="${invoice.status.name() == 'ISSUED' || invoice.status.name() == 'OVERDUE'}"
+                  th:action="@{/invoices/{id}/paid(id=${invoice.id})}" method="post" class="inline-form">
+                <button type="submit" class="btn btn-primary">入金済にする</button>
+            </form>
+            <form th:if="${invoice.status.name() == 'DRAFT'}"
+                  th:action="@{/invoices/{id}/delete(id=${invoice.id})}" method="post" class="inline-form"
+                  onsubmit="return confirm('削除しますか？');">
+                <button type="submit" class="btn btn-danger">削除</button>
+            </form>
+        </div>
+    </div>
+
+    <dl class="detail-list">
+        <dt>案件</dt>
+        <dd><a th:href="@{/projects/{id}(id=${invoice.project.id})}" th:text="${invoice.project.name}">project</a></dd>
+        <dt>ステータス</dt><dd th:text="${invoice.status.label}">-</dd>
+        <dt>発行日</dt><dd th:text="${invoice.issueDate}">-</dd>
+        <dt>支払期限</dt><dd th:text="${invoice.dueDate}">-</dd>
+        <dt>備考</dt><dd th:text="${invoice.note} ?: '-'">-</dd>
+    </dl>
+
+    <table class="table">
+        <thead>
+        <tr><th>品目</th><th>数量</th><th>単価</th><th>金額</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${invoice.items}">
+            <td th:text="${item.description}">desc</td>
+            <td th:text="${item.quantity}">1</td>
+            <td th:text="${#numbers.formatDecimal(item.unitPrice, 0, 'COMMA', 0, 'POINT')}">0</td>
+            <td th:text="${#numbers.formatDecimal(item.amount, 0, 'COMMA', 0, 'POINT')}">0</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr><td colspan="3" class="text-right">小計</td>
+            <td th:text="${#numbers.formatDecimal(invoice.subtotal, 0, 'COMMA', 0, 'POINT')} + ' 円'">0</td></tr>
+        <tr><td colspan="3" class="text-right">税額</td>
+            <td th:text="${#numbers.formatDecimal(invoice.taxAmount, 0, 'COMMA', 0, 'POINT')} + ' 円'">0</td></tr>
+        <tr><td colspan="3" class="text-right"><strong>合計</strong></td>
+            <td><strong th:text="${#numbers.formatDecimal(invoice.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' 円'">0</strong></td></tr>
+        </tfoot>
+    </table>
+</section>
+</body>
+</html>

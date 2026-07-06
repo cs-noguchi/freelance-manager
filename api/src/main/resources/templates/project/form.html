@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${pageTitle}, ~{::section})}">
+<body>
+<section>
+    <h1 th:text="${pageTitle}">案件</h1>
+    <form th:object="${projectForm}"
+          th:action="${projectId != null} ? @{/projects/{id}(id=${projectId})} : @{/projects}"
+          method="post" class="form">
+        <div class="form-group">
+            <label for="clientId">取引先 <span class="required">*</span></label>
+            <select id="clientId" th:field="*{clientId}" required>
+                <option value="">選択してください</option>
+                <option th:each="c : ${clients}" th:value="${c.id}" th:text="${c.name}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('clientId')}" th:errors="*{clientId}"></span>
+        </div>
+        <div class="form-group">
+            <label for="name">案件名 <span class="required">*</span></label>
+            <input type="text" id="name" th:field="*{name}" required>
+            <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+        <div class="form-group">
+            <label for="description">概要</label>
+            <textarea id="description" th:field="*{description}" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="status">ステータス</label>
+                <select id="status" th:field="*{status}">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="contractType">契約形態</label>
+                <select id="contractType" th:field="*{contractType}">
+                    <option th:each="t : ${contractTypes}" th:value="${t}" th:text="${t.label}"></option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="hourlyRate">時間単価（円）</label>
+                <input type="number" id="hourlyRate" th:field="*{hourlyRate}" step="1" min="0">
+            </div>
+            <div class="form-group">
+                <label for="fixedAmount">固定額（円）</label>
+                <input type="number" id="fixedAmount" th:field="*{fixedAmount}" step="1" min="0">
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="startDate">開始日</label>
+                <input type="date" id="startDate" th:field="*{startDate}">
+            </div>
+            <div class="form-group">
+                <label for="endDate">終了予定日</label>
+                <input type="date" id="endDate" th:field="*{endDate}">
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">保存</button>
+            <a th:href="${projectId != null} ? @{/projects/{id}(id=${projectId})} : @{/projects}" class="btn btn-secondary">キャンセル</a>
+        </div>
+    </form>
+</section>
+</body>
+</html>

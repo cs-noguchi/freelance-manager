@@ -1,0 +1,9 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="pagination(page)">
+    <nav class="pagination" th:if="${page.totalPages > 1}">
+        <a th:if="${page.hasPrevious()}"
+           th:href="@{${#httpServletRequest.requestURI}(page=${page.number - 1}, size=${page.size}, keyword=${keyword}, status=${selectedStatus}, clientId=${selectedClientId}, projectId=${selectedProjectId}, from=${from}, to=${to})}">前へ</a>
+        <span th:text="${page.number + 1} + ' / ' + ${page.totalPages}">1 / 1</span>
+        <a th:if="${page.hasNext()}"
+           th:href="@{${#httpServletRequest.requestURI}(page=${page.number + 1}, size=${page.size}, keyword=${keyword}, status=${selectedStatus}, clientId=${selectedClientId}, projectId=${selectedProjectId}, from=${from}, to=${to})}">次へ</a>
+    </nav>
+</div>

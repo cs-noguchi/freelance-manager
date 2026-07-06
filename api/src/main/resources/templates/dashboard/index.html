@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout('ダッシュボード', ~{::section})}">
+<body>
+<section>
+    <h1>ダッシュボード</h1>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h2>今月の売上（入金済）</h2>
+            <p class="stat-value" th:text="${#numbers.formatDecimal(dashboard.monthlyRevenue(), 0, 'COMMA', 0, 'POINT')} + ' 円'">0 円</p>
+        </div>
+        <div class="stat-card">
+            <h2>未入金額</h2>
+            <p class="stat-value" th:text="${#numbers.formatDecimal(dashboard.unpaidAmount(), 0, 'COMMA', 0, 'POINT')} + ' 円'">0 円</p>
+        </div>
+        <div class="stat-card">
+            <h2>進行中案件</h2>
+            <p class="stat-value" th:text="${dashboard.activeProjectCount()} + ' 件'">0 件</p>
+        </div>
+        <div class="stat-card">
+            <h2>今月の工数</h2>
+            <p class="stat-value" th:text="${dashboard.monthlyHours()} + ' h'">0 h</p>
+        </div>
+    </div>
+    <div class="quick-links">
+        <a th:href="@{/clients/new}" class="btn btn-primary">取引先を登録</a>
+        <a th:href="@{/projects/new}" class="btn btn-secondary">案件を登録</a>
+        <a th:href="@{/time-entries/new}" class="btn btn-secondary">工数を登録</a>
+        <a th:href="@{/invoices/new}" class="btn btn-secondary">請求を作成</a>
+    </div>
+</section>
+</body>
+</html>

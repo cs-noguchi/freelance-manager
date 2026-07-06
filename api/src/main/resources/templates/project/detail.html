@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${project.name}, ~{::section})}">
+<body>
+<section>
+    <div class="page-header">
+        <h1 th:text="${project.name}">案件</h1>
+        <div>
+            <a th:href="@{/projects/{id}/edit(id=${project.id})}" class="btn btn-secondary">編集</a>
+            <a th:href="@{/time-entries/new(projectId=${project.id})}" class="btn btn-primary">工数登録</a>
+            <a th:href="@{/invoices/new(projectId=${project.id})}" class="btn btn-primary">請求作成</a>
+            <form th:action="@{/projects/{id}/delete(id=${project.id})}" method="post" class="inline-form"
+                  onsubmit="return confirm('削除しますか？');">
+                <button type="submit" class="btn btn-danger">削除</button>
+            </form>
+        </div>
+    </div>
+
+    <dl class="detail-list">
+        <dt>取引先</dt>
+        <dd><a th:href="@{/clients/{id}(id=${project.client.id})}" th:text="${project.client.name}">client</a></dd>
+        <dt>ステータス</dt><dd th:text="${project.status.label}">-</dd>
+        <dt>契約形態</dt><dd th:text="${project.contractType.label}">-</dd>
+        <dt>時間単価</dt>
+        <dd th:text="${project.hourlyRate != null} ? ${#numbers.formatDecimal(project.hourlyRate, 0, 'COMMA', 0, 'POINT')} + ' 円' : '-'">-</dd>
+        <dt>固定額</dt>
+        <dd th:text="${project.fixedAmount != null} ? ${#numbers.formatDecimal(project.fixedAmount, 0, 'COMMA', 0, 'POINT')} + ' 円' : '-'">-</dd>
+        <dt>期間</dt>
+        <dd th:text="(${project.startDate} ?: '-') + ' 〜 ' + (${project.endDate} ?: '-')">-</dd>
+        <dt>概要</dt><dd th:text="${project.description} ?: '-'">-</dd>
+    </dl>
+
+    <h2>工数</h2>
+    <table class="table">
+        <thead>
+        <tr><th>作業日</th><th>時間</th><th>内容</th><th>請求対象</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="entry : ${timeEntries.content}">
+            <td th:text="${entry.workDate}">date</td>
+            <td th:text="${entry.hours} + ' h'">0</td>
+            <td th:text="${entry.description} ?: '-'">-</td>
+            <td th:text="${entry.billable} ? 'はい' : 'いいえ'">はい</td>
+            <td><a th:href="@{/time-entries/{id}/edit(id=${entry.id})}" class="btn btn-sm">編集</a></td>
+        </tr>
+        <tr th:if="${timeEntries.empty}">
+            <td colspan="5" class="empty">工数がありません。</td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

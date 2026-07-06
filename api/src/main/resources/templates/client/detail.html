@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(${client.name}, ~{::section})}">
+<body>
+<section>
+    <div class="page-header">
+        <h1 th:text="${client.name}">取引先</h1>
+        <div>
+            <a th:href="@{/clients/{id}/edit(id=${client.id})}" class="btn btn-secondary">編集</a>
+            <form th:action="@{/clients/{id}/delete(id=${client.id})}" method="post" class="inline-form"
+                  onsubmit="return confirm('削除しますか？');">
+                <button type="submit" class="btn btn-danger">削除</button>
+            </form>
+        </div>
+    </div>
+
+    <dl class="detail-list">
+        <dt>担当者</dt><dd th:text="${client.contactName} ?: '-'">-</dd>
+        <dt>メール</dt><dd th:text="${client.email} ?: '-'">-</dd>
+        <dt>電話</dt><dd th:text="${client.phone} ?: '-'">-</dd>
+        <dt>住所</dt><dd th:text="${client.address} ?: '-'">-</dd>
+        <dt>備考</dt><dd th:text="${client.note} ?: '-'">-</dd>
+    </dl>
+
+    <h2>案件一覧</h2>
+    <a th:href="@{/projects/new(clientId=${client.id})}" class="btn btn-sm btn-primary">案件を追加</a>
+    <table class="table">
+        <thead>
+        <tr><th>案件名</th><th>ステータス</th><th>契約形態</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="project : ${projects}">
+            <td><a th:href="@{/projects/{id}(id=${project.id})}" th:text="${project.name}">name</a></td>
+            <td th:text="${project.status.label}">status</td>
+            <td th:text="${project.contractType.label}">type</td>
+            <td><a th:href="@{/projects/{id}(id=${project.id})}" class="btn btn-sm">詳細</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(projects)}">
+            <td colspan="4" class="empty">案件がありません。</td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

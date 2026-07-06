@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: freelance-manager
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.cursorpractice.app: INFO

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout (pageTitle, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle != null ? pageTitle + ' | 案件管理' : '案件管理'}">案件管理</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a th:href="@{/}" class="logo">案件管理</a>
+        <nav class="nav" sec:authorize="isAuthenticated()">
+            <a th:href="@{/}">ダッシュボード</a>
+            <a th:href="@{/clients}">取引先</a>
+            <a th:href="@{/projects}">案件</a>
+            <a th:href="@{/time-entries}">工数</a>
+            <a th:href="@{/invoices}">請求</a>
+        </nav>
+        <div class="user-menu" sec:authorize="isAuthenticated()">
+            <span sec:authentication="name">user</span>
+            <form th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="btn btn-link">ログアウト</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="container main">
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+    <div th:replace="${content}">Content</div>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026 Freelance Manager</p>
+    </div>
+</footer>
+</body>
+</html>

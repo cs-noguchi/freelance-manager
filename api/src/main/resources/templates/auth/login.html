@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head>
+    <title>ログイン</title>
+</head>
+<body>
+<section>
+    <div class="login-card">
+        <h1>ログイン</h1>
+        <div th:if="${param.error}" class="alert alert-error">メールアドレスまたはパスワードが正しくありません。</div>
+        <div th:if="${param.logout}" class="alert alert-success">ログアウトしました。</div>
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">メールアドレス</label>
+                <input type="email" id="username" name="username" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">パスワード</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">ログイン</button>
+        </form>
+        <p class="hint">初期ユーザー: admin@example.com / password</p>
+    </div>
+</section>
+</body>
+</html>
